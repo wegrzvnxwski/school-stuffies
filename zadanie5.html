@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pętla</title>
+    <style>
+        body{
+            background-color: #0a0a0a;
+            color:#f4f4f4;
+        }
+
+        .wrapper{
+            display:flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 150%;
+            font-family: sans-serif;
+        }
+
+        .wrapper h1{
+            margin:20px;
+            font-size:200%;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <h1>Wyliczarka</h1>
+        <p>Twoje szczęśliwe liczby to:</p>
+        <p id="wyliczarka"></p>
+    </div>
+    <script>
+        let cyferka = 1; //żeby ładnie wyglądało w prompt()
+        let input; //prompt (patrz niżej)
+        const liczby = []; //zbiór danych, uzupełniany przez push()
+
+        do{
+            input = prompt('Podaj liczbę '+(cyferka++)+': (liczba 0 kończy pobieranie)'); //definicja zmiennej input
+
+            if (input === "0"){ //jeśli daną wejściową jest 0, nie przekazuj jej do zbioru liczby i zakończ działanie pętli
+                break;
+            }
+            
+            let num = parseFloat(input);
+            if (!Number.isNaN(num)) {
+                liczby.push(num);
+            }
+        }
+        while(input !== "0"); //wykonuj dopóki daną wejściową nie jest 0
+
+        document.getElementById('wyliczarka').innerText = liczby.join(', ') //podaj liczby na ekranie
+    </script>
+    
+</body>
+</html>
